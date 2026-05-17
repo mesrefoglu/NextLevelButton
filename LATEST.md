@@ -1,5 +1,4 @@
-Initial release.
+Version 1.0.1.
 
-- Adds a Next Level button to the victory screen.
-- Starts the next standard mode on the same map.
-- Hides the button on CHIMPS.
+- Cleans up the next-level startup guard.
+- Keeps the button disabled from getting stuck if loading the next game throws.
