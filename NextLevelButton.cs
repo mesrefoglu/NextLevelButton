@@ -194,8 +194,14 @@ internal static class VictoryScreenPatch
             yield break;
         }
 
-        UI.instance.LoadGame(null, null, null, true, false);
-        startingNextMode = false;
+        try
+        {
+            UI.instance.LoadGame(null, null, null, true, false);
+        }
+        finally
+        {
+            startingNextMode = false;
+        }
     }
 
     private static IEnumerator ClearMenusAndPopups(MenuManager menuManager)
@@ -211,17 +217,5 @@ internal static class VictoryScreenPatch
         }
     }
 
-    private sealed class NextMode
-    {
-        public NextMode(string map, string difficulty, string mode)
-        {
-            Map = map;
-            Difficulty = difficulty;
-            Mode = mode;
-        }
-
-        public string Map { get; }
-        public string Difficulty { get; }
-        public string Mode { get; }
-    }
+    private sealed record NextMode(string Map, string Difficulty, string Mode);
 }
